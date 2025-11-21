@@ -17,21 +17,6 @@
         radarr = {
           enable = true;
           environmentFiles = [ config.sops.templates."radarr.env".path ];
-
-          package = pkgs.radarr.overrideAttrs (
-            _final: prev: {
-              src = pkgs.applyPatches {
-                inherit (prev) src;
-                patches = lib.singleton (
-                  pkgs.fetchpatch {
-                    name = "discord-timestamp-iso-8601-culture-fix";
-                    url = "https://github.com/TheColorman/Radarr/commit/09dbc3bf95c68d46ef8fac136a6c9883569f3958.patch";
-                    hash = "sha256-lxXKPEHVE5QShQDHOfSHYQtswezq7v5CrWBcvhgd4c4=";
-                  }
-                );
-              };
-            }
-          );
         };
 
         nginx.virtualHosts."${domain}" = {
