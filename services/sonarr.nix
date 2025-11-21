@@ -17,21 +17,6 @@
         sonarr = {
           enable = true;
           environmentFiles = [ config.sops.templates."sonarr.env".path ];
-
-          package = pkgs.sonarr.overrideAttrs (
-            _final: prev: {
-              src = pkgs.applyPatches {
-                inherit (prev) src;
-                patches = lib.singleton (
-                  pkgs.fetchpatch {
-                    name = "discord-timestamp-iso-8601-culture-fix";
-                    url = "https://patch-diff.githubusercontent.com/raw/Sonarr/Sonarr/pull/8253.patch";
-                    hash = "sha256-Nns8ZDDfDu7ngxnwmjRYtY7Cn1pYrEjzyvjmUsAClwI=";
-                  }
-                );
-              };
-            }
-          );
         };
 
         nginx.virtualHosts."${domain}" = {
