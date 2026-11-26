@@ -19,7 +19,7 @@
         ports = [
           "127.0.0.1:${port}:${port}"
         ];
-        image = "ghcr.io/binhex/arch-qbittorrentvpn:5.3.0-2-01@sha256:4a2f23a2bd605116bc8f8ef84dd66b95be96b976c91197c158ead0253f0cfb1c";
+        image = "ghcr.io/binhex/arch-qbittorrentvpn:5.3.1-1-01@sha256:381c24a9525fbfcbdaafbee5611f68b34e5cd064abe6d40392b968775ec74a6c";
         hostname = "qbittorrentvpn";
         environment = {
           VPN_ENABLED = "yes";
