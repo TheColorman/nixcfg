@@ -335,6 +335,17 @@
             withUWSM = true; # https://wiki.hyprland.org/Useful-Utilities/Systemd-start/#uwsm
           };
 
+          xdg.portal = {
+            extraPortals = [
+              config.programs.hyprland.portalPackage
+              pkgs.kdePackages.xdg-desktop-portal-kde
+            ];
+            config.hyprland.default = [
+              "hyprland"
+              "kde"
+            ];
+          };
+
           # See https://wiki.nixos.org/wiki/Wayland#Electron_and_Chromium
           environment.variables."NIXOS_OZONE_WL" = 1;
 
