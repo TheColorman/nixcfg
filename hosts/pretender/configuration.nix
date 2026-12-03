@@ -27,6 +27,7 @@
         services-sops
         system-bluetooth
         system-boot
+        system-boot-bootvine
         system-desktop-plasma
         system-display
         system-locale-danish

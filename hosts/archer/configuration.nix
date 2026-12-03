@@ -52,6 +52,7 @@
         system-audio
         system-bluetooth
         system-boot
+        system-boot-bootvine
         system-certs
         system-desktop-hyprland
         system-display
