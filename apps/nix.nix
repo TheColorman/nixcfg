@@ -58,5 +58,7 @@
           ${gitTagScript}
         '')
       ];
+
+      nix.buildLogRetention = "1week";
     };
 }
