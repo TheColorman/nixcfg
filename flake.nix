@@ -1,37 +1,39 @@
 {
   description = "Colorman NixOS configuration flake";
 
-  outputs =
-    inputs:
-    # Create a flake-parts module..
-    inputs.flake-parts.lib.mkFlake { inherit inputs; }
-      # ..by taking the current directory..
-      (
-        ./.
-        # ..and importing the entire filetree..
-        |>
-          inputs.import-tree.filterNot
-            # ..except the `flake.nix` file itself
-            (inputs.nixpkgs.lib.hasSuffix "flake.nix")
-      );
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);
 
   inputs = {
     # == Primary modules ==
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
+
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
+
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.11";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    home-manager-stable = {
+      url = "github:nix-community/home-manager/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
 
     # == Add-ons ==
     stylix = {
       # Theming
-      url = "github:nix-community/stylix/release-26.11";
+      url = "github:nix-community/stylix/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    stylix-stable = {
+      # Theming
+      url = "github:nix-community/stylix/release-26.11";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
+
     # Secrets
     sops-nix = {
       url = "github:Mic92/sops-nix";
@@ -46,6 +48,10 @@
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nixos-wsl-stable = {
+      url = "github:nix-community/NixOS-WSL/release-26.05";
+      inputs.nixpkgs.follows = "nixpkgs-stable";
+    };
 
     # == Packages provided as flakes ==
     # Binary debugger
@@ -57,7 +63,10 @@
     # Nix User Repo
     nur = {
       url = "github:nix-community/NUR";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
     };
 
     # discord bot
