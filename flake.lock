@@ -1058,10 +1058,10 @@
     "nix-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1795734549,
-        "narHash": "sha256-lkoP+fag0Ou9tYsI/CoGo5JbHEcYKKsSwanjrJoIoBM=",
+        "lastModified": 1796518551,
+        "narHash": "sha256-KKI0nvJDrLrYfjYhfxN3ONVXXDzplfhzTj5pFeLAZHo=",
         "ref": "refs/heads/master",
-        "rev": "fa62b1cbad615a70d825f69cbf3655391399063d",
+        "rev": "469672f94abe36b03e6d369848c4ca578a9c7892",
         "shallow": true,
         "type": "git",
         "url": "ssh://git@github.com/TheColorman/nix-secrets"
