@@ -1,10 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-nix-index =
     {
       config,
       lib,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
@@ -47,7 +46,7 @@
       '';
     in
     {
-      imports = [ resolvedInputs.nix-index-database.nixosModules.nix-index ];
+      imports = [ inputs.nix-index-database.nixosModules.nix-index ];
 
       programs.nix-index = {
         enableBashIntegration = false;

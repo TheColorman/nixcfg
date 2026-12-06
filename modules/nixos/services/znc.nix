@@ -1,13 +1,13 @@
+{ inputs, ... }:
 {
   flake.nixosModules.services-znc =
     {
       config,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
-      inherit ((import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.znc) networks;
+      inherit ((import "${inputs.nix-secrets}/evaluation-secrets.nix").services.znc) networks;
 
       domain = "znc.color";
       port = 6501;

@@ -1,9 +1,8 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-pano-scrobbler =
     {
       pkgs,
       config,
-      resolvedInputs,
       ...
     }:
     let
@@ -12,7 +11,7 @@
     {
       nixpkgs.overlays = [
         (_final: prev: {
-          pano-scrobbler = resolvedInputs.pano-scrobbler.packages.${prev.stdenv.hostPlatform.system}.default;
+          pano-scrobbler = inputs.pano-scrobbler.packages.${prev.stdenv.hostPlatform.system}.default;
         })
       ];
 

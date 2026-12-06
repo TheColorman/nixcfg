@@ -1,10 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-zen-browser =
     {
       config,
       lib,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
@@ -17,13 +16,13 @@
     {
       nixpkgs.overlays = [
         (_: _: {
-          zen-browser = resolvedInputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.twilight;
+          zen-browser = inputs.zen-browser.packages.${pkgs.stdenv.hostPlatform.system}.twilight;
         })
       ];
 
       home-manager.users."${username}" = mkMerge [
         {
-          imports = [ resolvedInputs.zen-browser.homeModules.twilight ];
+          imports = [ inputs.zen-browser.homeModules.twilight ];
 
           xdg.mimeApps =
             let

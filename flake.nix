@@ -6,32 +6,30 @@
   inputs = {
     # == Primary modules ==
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-26.11";
-
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
-
     home-manager = {
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    home-manager-stable = {
-      url = "github:nix-community/home-manager/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
-    };
-
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:vic/import-tree";
+
+    # Nix-based configuration framework
+    clan-core = {
+      url = "git+https://git.clan.lol/clan/clan-core.git?ref=main";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        disko.follows = "disko";
+        sops-nix.follows = "sops-nix";
+      };
+    };
 
     # == Add-ons ==
     stylix = {
       # Theming
       url = "github:nix-community/stylix/master";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    stylix-stable = {
-      # Theming
-      url = "github:nix-community/stylix/release-26.11";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     # Secrets
@@ -47,10 +45,6 @@
     nixos-wsl = {
       url = "github:nix-community/NixOS-WSL/main";
       inputs.nixpkgs.follows = "nixpkgs";
-    };
-    nixos-wsl-stable = {
-      url = "github:nix-community/NixOS-WSL/release-26.05";
-      inputs.nixpkgs.follows = "nixpkgs-stable";
     };
 
     # == Packages provided as flakes ==

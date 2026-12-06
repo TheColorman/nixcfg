@@ -1,9 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-discord-portal =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     {
       imports = [
-        resolvedInputs.discord-portal.nixosModules.default
+        inputs.discord-portal.nixosModules.default
       ];
 
       services.discord-portal.instances.main = {

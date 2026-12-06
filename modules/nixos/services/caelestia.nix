@@ -1,7 +1,7 @@
-{ lib, ... }:
+{ lib, inputs, ... }:
 {
   flake.nixosModules.services-caelestia =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
       inherit (config.my) username;
     in
@@ -24,7 +24,7 @@
         };
 
         home-manager.users."${username}" = {
-          imports = [ resolvedInputs.caelestia.homeManagerModules.default ];
+          imports = [ inputs.caelestia.homeManagerModules.default ];
 
           programs.caelestia = {
             enable = true;

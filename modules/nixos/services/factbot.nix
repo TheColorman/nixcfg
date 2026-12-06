@@ -1,9 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-factbot =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     {
       imports = [
-        resolvedInputs.factbot.nixosModules.default
+        inputs.factbot.nixosModules.default
       ];
 
       services.factbot.instances =

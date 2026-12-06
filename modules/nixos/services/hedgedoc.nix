@@ -1,8 +1,8 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-hedgedoc =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      evalSecrets = import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix";
+      evalSecrets = import "${inputs.nix-secrets}/evaluation-secrets.nix";
       hedgedocSecrets = evalSecrets.services.hedgedoc;
       authentikSecrets = evalSecrets.services.authentik;
 

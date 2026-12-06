@@ -1,8 +1,9 @@
+{ inputs, ... }:
 {
   flake.nixosModules.services-postfix =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      evalSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.postfix;
+      evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.postfix;
       relayHost = "[${evalSecrets.smtpRelayUrl}]:2525";
     in
     {

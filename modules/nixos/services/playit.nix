@@ -1,8 +1,8 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-playit =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     {
-      imports = [ resolvedInputs.playit-nixos-module.nixosModules.default ];
+      imports = [ inputs.playit-nixos-module.nixosModules.default ];
 
       services.playit = {
         enable = true;

@@ -1,15 +1,13 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-dawarich =
     {
       config,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
-      dawarichSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.dawarich;
-      authentikSecrets =
-        (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
+      dawarichSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.dawarich;
+      authentikSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
 
       localDomain = "dawarich.color";
       domain = dawarichSecrets.domain;

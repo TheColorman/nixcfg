@@ -1,18 +1,17 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.nixosModules.services-authentik =
     {
       config,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
-      evalSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
+      evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
     in
     {
       imports = [
-        resolvedInputs.authentik-nix.nixosModules.default
+        inputs.authentik-nix.nixosModules.default
       ];
 
       services = {

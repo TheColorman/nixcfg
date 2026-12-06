@@ -1,5 +1,6 @@
 {
   self,
+  inputs,
   ...
 }:
 {
@@ -7,7 +8,6 @@
     {
       config,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
@@ -91,7 +91,7 @@
           "video"
         ];
         packages = with pkgs; [
-          resolvedInputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.default
+          inputs.disko.packages.${pkgs.stdenv.hostPlatform.system}.default
 
           aria2
           cachix

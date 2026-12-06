@@ -1,5 +1,4 @@
-{ self, ... }:
-{
+{ self, ... }: {
   flake.nixosModules.caster-configuration =
     { pkgs, config, ... }:
     let

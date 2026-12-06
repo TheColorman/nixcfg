@@ -1,12 +1,12 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-anchorr =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      evalSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.anchorr;
+      evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.anchorr;
     in
     {
       imports = [
-        resolvedInputs.anchorr.nixosModules.default
+        inputs.anchorr.nixosModules.default
       ];
 
       services.anchorr."main" = {

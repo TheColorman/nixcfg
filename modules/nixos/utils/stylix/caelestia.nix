@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ lib, inputs, ... }: {
   # This module has been adapted from:
   # https://github.com/anotherhadi/nixy/blob/d71c9d8169616d5675fad1f55a55acd1ef917948/home/system/caelestia-shell/scheme.nix
   flake.nixosModules.utils-stylix-caelestia =
@@ -6,7 +6,6 @@
     {
       pkgs,
       config,
-      resolvedInputs,
       ...
     }:
     let
@@ -130,7 +129,7 @@
       colorsHash = builtins.hashString "sha256" (builtins.toJSON colors);
 
       customCli =
-        resolvedInputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
+        inputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
           (oldAttrs: {
             name = "${oldAttrs.name or "caelestia-cli"}-themed-${colorsHash}";
             postUnpack = ''

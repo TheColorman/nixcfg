@@ -1,6 +1,7 @@
 # Common configuration, assumed to be imported in all hosts
 {
   self,
+  inputs,
   ...
 }:
 {
@@ -9,7 +10,6 @@
       lib,
       pkgs,
       config,
-      resolvedInputs,
       ...
     }:
     let
@@ -17,7 +17,7 @@
     in
     {
       imports = [
-        resolvedInputs.home-manager.nixosModules.default
+        inputs.home-manager.nixosModules.default
         self.nixosModules.apps-comma
         self.nixosModules.apps-nix-output-monitor
       ];
@@ -91,7 +91,7 @@
                 id = "nixpkgs";
                 type = "indirect";
               };
-              flake = resolvedInputs.nixpkgs;
+              flake = inputs.nixpkgs;
             };
             nur.to = {
               owner = "nix-community";

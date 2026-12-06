@@ -1,14 +1,12 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-nextcloud =
     {
       pkgs,
       config,
-      resolvedInputs,
       ...
     }:
     let
-      nextcloudSecrets =
-        (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.nextcloud;
+      nextcloudSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.nextcloud;
 
       nextcloud = pkgs.nextcloud34;
       nextcloudPackages = pkgs.nextcloud34Packages;

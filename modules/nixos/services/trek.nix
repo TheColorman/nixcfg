@@ -1,10 +1,10 @@
+{ inputs, ... }:
 {
   flake.nixosModules.services-trek =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      trekSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.trek;
-      authentikSecrets =
-        (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
+      trekSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.trek;
+      authentikSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
 
       inherit (trekSecrets) domain;
       authentikDomain = authentikSecrets.domain;

@@ -1,10 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-jujutsu =
     {
       config,
       lib,
       pkgs,
-      resolvedInputs,
       ...
     }:
     let
@@ -207,7 +206,7 @@
             plugins = [
               {
                 name = "jj";
-                src = resolvedInputs.fish-plugin-jj;
+                src = inputs.fish-plugin-jj;
               }
             ];
           };

@@ -1,10 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-ki =
     {
       pkgs,
       config,
       lib,
-      resolvedInputs,
       ...
     }:
     let
@@ -24,7 +23,7 @@
         # Make globally available
         environment = {
           systemPackages = [
-            resolvedInputs.ki-editor.packages.${pkgs.stdenv.hostPlatform.system}.default
+            inputs.ki-editor.packages.${pkgs.stdenv.hostPlatform.system}.default
           ];
           variables.EDITOR = lib.mkForce "ki";
         };

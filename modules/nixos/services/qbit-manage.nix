@@ -1,8 +1,9 @@
+{ inputs, ... }:
 {
   flake.nixosModules.services-qbit-manage =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      qbitSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.qbit_manage;
+      qbitSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.qbit_manage;
     in
     {
       services = {

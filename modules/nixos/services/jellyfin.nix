@@ -1,8 +1,7 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-jellyfin =
     {
       config,
-      resolvedInputs,
       ...
     }:
     let
@@ -11,9 +10,9 @@
       crtCfg = config.my.certificates.certs."${domain}";
     in
     {
-      imports = [ resolvedInputs.ffmpeg-over-ip.nixosModules.ffmpeg-over-ip ];
+      imports = [ inputs.ffmpeg-over-ip.nixosModules.ffmpeg-over-ip ];
 
-      nixpkgs.overlays = [ resolvedInputs.ffmpeg-over-ip.overlays.default ];
+      nixpkgs.overlays = [ inputs.ffmpeg-over-ip.overlays.default ];
 
       services = {
         # https://jellyfin.org/docs/general/post-install/networking/

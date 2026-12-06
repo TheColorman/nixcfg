@@ -1,10 +1,9 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.services-airtrail =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      airtrailSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.airtrail;
-      authentikSecrets =
-        (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
+      airtrailSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.airtrail;
+      authentikSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.authentik;
 
       airtrailDomain = airtrailSecrets.domain;
       authentikDomain = authentikSecrets.domain;

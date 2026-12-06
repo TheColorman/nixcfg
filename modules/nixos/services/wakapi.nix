@@ -1,8 +1,9 @@
+{ inputs, ... }:
 {
   flake.nixosModules.services-wakapi =
-    { config, resolvedInputs, ... }:
+    { config, ... }:
     let
-      evalSecrets = (import "${resolvedInputs.nix-secrets}/evaluation-secrets.nix").services.wakapi;
+      evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.wakapi;
     in
     {
       services.wakapi = {
