@@ -1932,6 +1932,9 @@
         "playit-nixos-module": "playit-nixos-module",
         "pwndbg": "pwndbg",
         "seadexarr": "seadexarr",
+        "skill-last30days": "skill-last30days",
+        "skill-security-audit": "skill-security-audit",
+        "skill-seo": "skill-seo",
         "sops-nix": "sops-nix",
         "stylix": "stylix",
         "stylix-stable": "stylix-stable",
@@ -2019,6 +2022,54 @@
         "owner": "TheColorman",
         "ref": "unstable",
         "repo": "seadexarr-nix-flake",
+        "type": "github"
+      }
+    },
+    "skill-last30days": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796631776,
+        "narHash": "sha256-cQXP9dvz/T3OKH2IZcwTJFxdLk5vpVgl6wODl1QEtvg=",
+        "owner": "mvanhorn",
+        "repo": "last30days-skill",
+        "rev": "7b4eb89f74979945734c6c8601ef25f78e5ce476",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mvanhorn",
+        "repo": "last30days-skill",
+        "type": "github"
+      }
+    },
+    "skill-security-audit": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1789414134,
+        "narHash": "sha256-oVVACjotkHvllQGxEP8yWaEt4c3GxT0d909TUM5P3NM=",
+        "owner": "cloudflare",
+        "repo": "security-audit-skill",
+        "rev": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+        "type": "github"
+      },
+      "original": {
+        "owner": "cloudflare",
+        "repo": "security-audit-skill",
+        "type": "github"
+      }
+    },
+    "skill-seo": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796091895,
+        "narHash": "sha256-yJwiFjHvNjpWxkc4D5MVnnEWOF8nPQheuP2XtYWlLnQ=",
+        "owner": "AgriciDaniel",
+        "repo": "claude-seo",
+        "rev": "b209a0976b2bf5b1363c537c2505a53c2680316f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "AgriciDaniel",
+        "repo": "claude-seo",
         "type": "github"
       }
     },

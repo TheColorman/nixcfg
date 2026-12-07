@@ -1,6 +1,11 @@
-{
+{ inputs, ... }: {
   flake.nixosModules.apps-opencode =
-    { config, pkgs, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     let
       inherit (config.my) username;
     in
@@ -38,6 +43,26 @@
           "rebase" = ./commands/rebase.md;
           "reviewed" = ./commands/reviewed.md;
         };
+        skills =
+          let
+            mkSkillSet =
+              dir:
+              let
+                skillDir = "${dir}/skills/";
+              in
+              builtins.readDir skillDir
+              |> lib.filterAttrs (_: type: type == "directory")
+              |> lib.mapAttrs (name: _: "${skillDir}/${name}");
+            mkSkills = repos: repos |> map mkSkillSet |> builtins.foldl' (acc: attrs: acc // attrs) { };
+          in
+          mkSkills (
+            with inputs;
+            [
+              skill-last30days
+              skill-seo
+              skill-security-audit
+            ]
+          );
       };
 
       sops = {

@@ -193,5 +193,19 @@
       url = "github:TheColorman/ffmpeg-over-ip-nix-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Agent skills
+    skill-last30days = {
+      url = "github:mvanhorn/last30days-skill";
+      flake = false;
+    };
+    skill-seo = {
+      url = "github:AgriciDaniel/claude-seo";
+      flake = false;
+    };
+    skill-security-audit = {
+      url = "github:cloudflare/security-audit-skill";
+      flake = false;
+    };
   };
 }
