@@ -19,7 +19,7 @@
     let
       asset = "2026-H2.jpg";
 
-      inherit (config.my) username stable;
+      inherit (config.my) username;
     in
     {
       imports = [

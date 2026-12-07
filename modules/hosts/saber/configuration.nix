@@ -1,7 +1,11 @@
-{ self, ... }:
+{ self, inputs, ... }:
 {
   flake.nixosModules.saber-configuration =
-    { config, pkgs, ... }:
+    {
+      config,
+      pkgs,
+      ...
+    }:
     let
       cfg = config.my;
     in
@@ -94,6 +98,8 @@
           telegram-desktop
           unzip
           wireguard-tools
+
+          inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
       };
 
