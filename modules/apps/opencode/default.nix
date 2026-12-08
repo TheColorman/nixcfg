@@ -13,31 +13,34 @@
       home-manager.users."${username}".programs.opencode = {
         enable = true;
         context = ./context.md;
-        settings.mcp.servers = {
-          "GitLab" = {
-            type = "remote";
-            url = "{file:${config.sops.secrets."oc/mcp/gitlab/url".path}}";
-          };
+        settings = {
+          mcp.servers = {
+            "GitLab" = {
+              type = "remote";
+              url = "{file:${config.sops.secrets."oc/mcp/gitlab/url".path}}";
+            };
 
-          "Slack" = {
-            type = "remote";
-            url = "https://mcp.slack.com/mcp";
-            oauth = {
-              client_id = "{file:${config.sops.secrets."oc/mcp/slack/clientId".path}}";
-              client_secret = "{file:${config.sops.secrets."oc/mcp/slack/clientSecret".path}}";
-              scope = "search:read.public channels:history channels:read search:read.private groups:history groups:read";
-              callback_port = 19876;
-              redirect_uri = "http://localhost:19876/callback";
+            "Slack" = {
+              type = "remote";
+              url = "https://mcp.slack.com/mcp";
+              oauth = {
+                client_id = "{file:${config.sops.secrets."oc/mcp/slack/clientId".path}}";
+                client_secret = "{file:${config.sops.secrets."oc/mcp/slack/clientSecret".path}}";
+                scope = "search:read.public channels:history channels:read search:read.private groups:history groups:read";
+                callback_port = 19876;
+                redirect_uri = "http://localhost:19876/callback";
+              };
+            };
+
+            "Kagi" = {
+              type = "remote";
+              url = "https://mcp.kagi.com/mcp";
+              headers = {
+                "Authorization" = "{file:${config.sops.templates."oc-mcp-kagi-auth".path}}";
+              };
             };
           };
-
-          "Kagi" = {
-            type = "remote";
-            url = "https://mcp.kagi.com/mcp";
-            headers = {
-              "Authorization" = "{file:${config.sops.templates."oc-mcp-kagi-auth".path}}";
-            };
-          };
+          plugins = [ "@wakatime/opencode-wakatime" ];
         };
         commands = {
           "rebase" = ./commands/rebase.md;
