@@ -25,6 +25,7 @@
         apps-jujutsu
         apps-ki
         apps-neovim
+        apps-opencode
         apps-nix
         profiles-language-servers
         services-airtrail
@@ -34,7 +35,6 @@
         services-home-assistant
         services-kanata
         services-nginx
-        services-opencode
         services-postfix
         services-sops
         services-tailscale
@@ -49,6 +49,7 @@
       my = {
         username = "color";
         stateVersion = "26.11";
+        opencode.enableWeb = true;
       };
 
       users.users."${cfg.username}" = {
