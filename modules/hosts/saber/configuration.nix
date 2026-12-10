@@ -66,6 +66,7 @@
       my = {
         username = "color";
         stateVersion = "24.05";
+        opencode.enableWeb = true;
       };
 
       environment.etc.hosts.mode = "0644"; # Make hosts file writable
