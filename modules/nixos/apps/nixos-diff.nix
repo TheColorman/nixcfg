@@ -1,5 +1,5 @@
 { inputs, ... }: {
-  flake.nixosModules.apps-metrolist = { pkgs, config, ... }: {
+  flake.nixosModules.apps-nixos-diff = { pkgs, config, ... }: {
     nixpkgs.overlays = [
       (_final: prev: {
         nixos-diff = inputs.nixos-diff.packages.${prev.stdenv.hostPlatform.system}.default;
