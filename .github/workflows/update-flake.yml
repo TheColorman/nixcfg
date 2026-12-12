@@ -29,9 +29,17 @@ jobs:
           nix flake update $inputs
 
       - uses: peter-evans/create-pull-request@v8
+        id: cpr
         with:
           branch: update-flake-lock
           title: "flake.lock: Update inputs"
           commit-message: "flake.lock: Update inputs"
           add-paths: flake.lock
           delete-branch: true
+
+      - name: Auto-merge
+        if: steps.cpr.outputs.pull-request-number != ''
+        run: gh pr merge --auto --squash "$PR_NUMBER"
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
