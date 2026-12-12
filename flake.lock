@@ -1167,6 +1167,30 @@
         "url": "https://git.clan.lol/clan/nix-select/archive/main.tar.gz"
       }
     },
+    "nixos-diff": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "pkgs-by-name-for-flake-parts": "pkgs-by-name-for-flake-parts"
+      },
+      "locked": {
+        "lastModified": 1796835181,
+        "narHash": "sha256-8uiGszCbbFgvQ86HzSJuS9cg9RrCO6wx3BfsepWIKM4=",
+        "owner": "TheColorman",
+        "repo": "nixos-diff",
+        "rev": "b5283a5680282381faa5e4699595a7475ebd44ea",
+        "type": "github"
+      },
+      "original": {
+        "owner": "TheColorman",
+        "repo": "nixos-diff",
+        "type": "github"
+      }
+    },
     "nixos-hardware": {
       "inputs": {
         "nixpkgs": "nixpkgs_5"
@@ -1543,6 +1567,21 @@
         "type": "github"
       }
     },
+    "pkgs-by-name-for-flake-parts": {
+      "locked": {
+        "lastModified": 1789628227,
+        "narHash": "sha256-PC+g00FlwHgA/MyejBAEtQLRnrZLiA/Eo7i0rEkZ7bE=",
+        "owner": "drupol",
+        "repo": "pkgs-by-name-for-flake-parts",
+        "rev": "da796090e8b34326a4aaf0c173df514f135b3907",
+        "type": "github"
+      },
+      "original": {
+        "owner": "drupol",
+        "repo": "pkgs-by-name-for-flake-parts",
+        "type": "github"
+      }
+    },
     "playit-nixos-module": {
       "inputs": {
         "flake-parts": "flake-parts_7",
@@ -1798,6 +1837,7 @@
         "nix-index-database": "nix-index-database",
         "nix-output-monitor": "nix-output-monitor",
         "nix-secrets": "nix-secrets",
+        "nixos-diff": "nixos-diff",
         "nixos-hardware": "nixos-hardware",
         "nixos-wsl": "nixos-wsl",
         "nixpkgs": "nixpkgs_6",

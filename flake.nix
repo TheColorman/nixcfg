@@ -194,6 +194,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # NixOS system differ (dix + release changelog diffs)
+    nixos-diff = {
+      url = "github:TheColorman/nixos-diff";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+      };
+    };
+
     # Agent skills
     skill-last30days = {
       url = "github:mvanhorn/last30days-skill";
