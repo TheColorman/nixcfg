@@ -3,7 +3,7 @@ name: Update flake.lock
 on:
   workflow_dispatch:
   schedule:
-    - cron: "23 5 * * 2"
+    - cron: "24 5 * * 2"
 
 permissions:
   contents: write
@@ -17,6 +17,11 @@ jobs:
 
       - uses: cachix/install-nix-action@v31
 
+      - name: Configure Git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
       - name: Update public flake inputs
         run: |
           inputs=$(jq -r '
@@ -26,20 +31,19 @@ jobs:
           ' flake.lock)
 
           test -n "$inputs"
-          nix flake update $inputs
+          nix flake update --commit-lock-file $inputs
 
       - uses: peter-evans/create-pull-request@v8
         id: cpr
         with:
           branch: update-flake-lock
           title: "flake.lock: Update inputs"
-          commit-message: "flake.lock: Update inputs"
           add-paths: flake.lock
           delete-branch: true
 
       - name: Auto-merge
         if: steps.cpr.outputs.pull-request-number != ''
-        run: gh pr merge --auto --squash "$PR_NUMBER"
+        run: gh pr merge --auto --rebase "$PR_NUMBER"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
