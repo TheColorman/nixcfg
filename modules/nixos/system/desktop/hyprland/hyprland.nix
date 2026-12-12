@@ -20,7 +20,10 @@
       inherit (config.my) username;
     in
     {
-      imports = with self.nixosModules; [ system-desktop-wayland ];
+      imports = with self.nixosModules; [
+        apps-metrolist
+        system-desktop-wayland
+      ];
 
       options.my.hyprland = {
         extraMonitorSettings = mkOption {
@@ -203,7 +206,7 @@
                   hyprpicker = getExe pkgs.hyprpicker;
                   vesktop = getExe pkgs.vesktop;
                   browser = getExe (pkgs.zen-browser or pkgs.ungoogled-chromium);
-                  music = getExe pkgs.pear-desktop;
+                  music = getExe pkgs.metrolist;
                   pano = getExe pkgs.pano-scrobbler;
                   wpctl = getExe' pkgs.wireplumber "wpctl";
                 in
