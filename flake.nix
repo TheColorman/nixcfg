@@ -188,6 +188,12 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    # Music player
+    metrolist = {
+      url = "github:MetrolistGroup/Metrolist";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Agent skills
     skill-last30days = {
       url = "github:mvanhorn/last30days-skill";

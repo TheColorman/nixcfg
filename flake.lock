@@ -1054,6 +1054,26 @@
         "type": "github"
       }
     },
+    "metrolist": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797037306,
+        "narHash": "sha256-Rl4yp5iY8SwCOaLwUDG9ZIOz6sBAfwEOS1U54pDO15g=",
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "rev": "79bf9d6a456dd8bc99013c9a2f232bdd1d1305d9",
+        "type": "github"
+      },
+      "original": {
+        "owner": "MetrolistGroup",
+        "repo": "Metrolist",
+        "type": "github"
+      }
+    },
     "nix-darwin": {
       "inputs": {
         "nixpkgs": [
@@ -1774,6 +1794,7 @@
         "home-manager": "home-manager",
         "import-tree": "import-tree",
         "ki-editor": "ki-editor",
+        "metrolist": "metrolist",
         "nix-index-database": "nix-index-database",
         "nix-output-monitor": "nix-output-monitor",
         "nix-secrets": "nix-secrets",
