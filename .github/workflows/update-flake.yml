@@ -1,0 +1,37 @@
+name: Update flake.lock
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "23 5 * * 2"
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: cachix/install-nix-action@v31
+
+      - name: Update public flake inputs
+        run: |
+          inputs=$(jq -r '
+            .nodes[.root].inputs
+            | keys[]
+            | select(. != "nix-secrets")
+          ' flake.lock)
+
+          test -n "$inputs"
+          nix flake update $inputs
+
+      - uses: peter-evans/create-pull-request@v8
+        with:
+          branch: update-flake-lock
+          title: "flake.lock: Update inputs"
+          commit-message: "flake.lock: Update inputs"
+          add-paths: flake.lock
+          delete-branch: true
