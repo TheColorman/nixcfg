@@ -4,7 +4,7 @@
   ...
 }:
 {
-  clan.machines.lancer = {
+  flake.clan.machines.lancer = {
     imports = with self.nixosModules; [
       inputs.disko.nixosModules.disko
 

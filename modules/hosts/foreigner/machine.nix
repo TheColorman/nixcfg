@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.foreigner = {
+  flake.clan.machines.foreigner = {
     imports = with self.nixosModules; [
       foreigner-configuration
     ];

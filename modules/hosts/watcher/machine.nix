@@ -4,7 +4,7 @@
   ...
 }:
 {
-  clan.machines.watcher = {
+  flake.clan.machines.watcher = {
     imports = with self.nixosModules; [
       inputs.disko.nixosModules.disko
 

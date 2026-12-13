@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.caster = {
+  flake.clan.machines.caster = {
     imports = with self.nixosModules; [
       caster-configuration
       caster-hardware-configuration

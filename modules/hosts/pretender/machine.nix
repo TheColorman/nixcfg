@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.pretender = {
+  flake.clan.machines.pretender = {
     imports = with self.nixosModules; [
       pretender-configuration
       pretender-hardware-configuration

@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.rider = {
+  flake.clan.machines.rider = {
     imports = with self.nixosModules; [
       rider-configuration
       rider-hardware-configuration

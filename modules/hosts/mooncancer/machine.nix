@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.mooncancer = {
+  flake.clan.machines.mooncancer = {
     imports = with self.nixosModules; [
       mooncancer-configuration
     ];

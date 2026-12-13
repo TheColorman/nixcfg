@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.saber = {
+  flake.clan.machines.saber = {
     imports = with self.nixosModules; [
       saber-configuration
       saber-hardware-configuration

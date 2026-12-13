@@ -3,7 +3,7 @@
   ...
 }:
 {
-  clan.machines.archer = {
+  flake.clan.machines.archer = {
     imports = with self.nixosModules; [
       archer-configuration
       archer-hardware-configuration
