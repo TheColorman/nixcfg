@@ -45,6 +45,9 @@
       };
 
       config = {
+        # I define my state versions in nix.
+        clan.core.settings.state-version.enable = false;
+
         nixpkgs.config.allowUnfree = true;
 
         nix = {
