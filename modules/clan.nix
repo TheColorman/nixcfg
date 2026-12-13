@@ -4,6 +4,7 @@
   clan = {
     meta = {
       name = "servants";
+      domain = "taild2c7d.ts.net";
     };
   };
 }
