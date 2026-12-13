@@ -245,6 +245,7 @@
 
                   ExecStartPost =
                     let
+                      shouldReloadNginx = config.services.nginx.enable;
                       renewPostrunScript =
                         cfg
                         |> builtins.attrValues
@@ -255,17 +256,21 @@
                             group,
                             ...
                           }:
+                          let
+                            servicesToReload = reloadServices ++ (lib.optional shouldReloadNginx "nginx.service");
+                          in
                           ''
                             cd "${directory}"
-                            if [ -e renewed ]; then
-                              rm renewed
-                              ${lib.optionalString (
-                                reloadServices != [ ]
-                              ) "systemctl --no-block try-reload-or-restart ${lib.escapeShellArgs reloadServices}"}
-                            fi
 
                             chmod -R u=rwX,g=rX,o= "${directory}"
                             chown -R certboy:${group} "${directory}"
+
+                            if [ -e renewed ]; then
+                              ${lib.optionalString (
+                                servicesToReload != [ ]
+                              ) "systemctl --no-block try-reload-or-restart ${lib.escapeShellArgs servicesToReload}"}
+                              rm renewed
+                            fi
                           ''
                         )
                         |> lib.concatLines;
