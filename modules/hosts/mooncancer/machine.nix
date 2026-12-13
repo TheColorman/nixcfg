@@ -3,12 +3,15 @@
   ...
 }:
 {
-  flake.clan.machines.mooncancer = {
-    imports = with self.nixosModules; [
-      mooncancer-configuration
-    ];
+  flake.clan = {
+    machines.mooncancer = {
+      imports = with self.nixosModules; [
+        mooncancer-configuration
+      ];
 
-    nixpkgs.hostPlatform = "x86_64-linux";
-    networking.hostName = "mooncancer";
+      nixpkgs.hostPlatform = "x86_64-linux";
+      networking.hostName = "mooncancer";
+    };
+    inventory.machines.mooncancer.tags = [ "client-ext" ];
   };
 }
