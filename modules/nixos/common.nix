@@ -45,8 +45,11 @@
       };
 
       config = {
-        # I define my state versions in nix.
-        clan.core.settings.state-version.enable = false;
+        clan.core = {
+          # I define my state versions in nix.
+          settings.state-version.enable = false;
+          networking.targetHost = "${cfg.username}@${config.networking.hostName}";
+        };
 
         nixpkgs.config.allowUnfree = true;
 
