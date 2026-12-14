@@ -21,6 +21,7 @@
         self.nixosModules.apps-comma
         self.nixosModules.apps-nix-output-monitor
         self.nixosModules.apps-nixos-diff
+        self.nixosModules.system-password
       ];
 
       options.my = {

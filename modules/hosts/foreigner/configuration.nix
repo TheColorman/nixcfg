@@ -61,7 +61,6 @@
 
       users.users."${cfg.username}" = {
         isNormalUser = true;
-        hashedPassword = "$y$j9T$sD7TNPmhg9Zxso6eUqMV9/$Wa/zdt3yOxWfrY3aLlRjbajyqy/6r6oYInvjplj02O9";
         extraGroups = [
           "wheel"
           "dialout"

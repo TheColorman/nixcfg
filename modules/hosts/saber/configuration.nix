@@ -72,7 +72,6 @@
       environment.etc.hosts.mode = "0644"; # Make hosts file writable
       users.users."${cfg.username}" = {
         isNormalUser = true;
-        hashedPasswordFile = config.sops.secrets.color_passwd.path;
         description = "color";
         extraGroups = [
           "networkmanager"

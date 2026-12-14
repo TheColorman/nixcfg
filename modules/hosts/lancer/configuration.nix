@@ -63,9 +63,6 @@
 
       users.users."${cfg.username}" = {
         isNormalUser = true;
-        # To be changed after first boot
-        password = "changeme!";
-        # hashedPasswordFile = config.sops.secrets.color_passwd.path;
         description = "color";
         extraGroups = [
           "networkmanager"

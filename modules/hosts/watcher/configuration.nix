@@ -54,7 +54,6 @@
 
       users.users."${cfg.username}" = {
         isNormalUser = true;
-        hashedPasswordFile = config.sops.secrets.color_passwd.path;
         description = "color";
         extraGroups = [
           "networkmanager"
