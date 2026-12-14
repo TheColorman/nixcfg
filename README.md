@@ -8,7 +8,13 @@ system configurations for all my machines
 ## Layout
 
 - `modules/` - Tree-imported Nix modules.
-  - `clan/` - Modules that define composable clan services and instances.
+  - `clan/` - Clan generatons, services and instances.
+    - `generators/` - Reusable Clan generators, to be imported into Clan
+      services or regular NixOS modules when they don't need to be orchestrated
+      across machines.
+    - `instances/` - Instances of Clan services applied to machines.
+    - `services/` - Custom Clan services, usually accompanied by an instance
+      with the same name.
   - `hosts/` - Configuration for each machine, always contains `machine.nix` for
     clan setup and `configuration.nix` for machine-specific config, with
     `hardware-configuration.nix` and `disko-config.nix` present depending on the
