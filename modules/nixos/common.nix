@@ -22,6 +22,7 @@
         self.nixosModules.apps-nix-output-monitor
         self.nixosModules.apps-nixos-diff
         self.nixosModules.system-password
+        self.nixosModules.utils-lib
       ];
 
       options.my = {
