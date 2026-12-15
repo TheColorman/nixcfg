@@ -12,6 +12,9 @@
       nixpkgs.hostPlatform = "x86_64-linux";
       networking.hostName = "mooncancer";
     };
-    inventory.machines.mooncancer.tags = [ "client-ext" ];
+    inventory.machines.mooncancer.tags = [
+      "client-ext"
+      "wsl"
+    ];
   };
 }

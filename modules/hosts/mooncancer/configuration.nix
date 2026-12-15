@@ -54,9 +54,6 @@
         xserver.videoDrivers = [ "nvidia" ];
       };
 
-      # Let Windows manage WSL networking
-      networking.useNetworkd = false;
-
       hardware = {
         graphics.enable = true;
         nvidia.open = true;
