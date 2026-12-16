@@ -9,6 +9,8 @@ system configurations for all my machines
 
 - `modules/` - Tree-imported Nix modules.
   - `clan/` - Clan generatons, services and instances.
+    - `extensions/` - Custom extensions to the existing Clan modules with custom
+      logic.
     - `generators/` - Reusable Clan generators, to be imported into Clan
       services or regular NixOS modules when they don't need to be orchestrated
       across machines.
