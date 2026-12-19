@@ -6,8 +6,27 @@
       port = "10095";
 
       crtCfg = config.my.certificates.certs."${domain}";
+      vars = config.clan.core.vars.generators."qbittorrent";
     in
     {
+      clan.core.vars.generators."qbittorrent" = {
+        share = true;
+        prompts = {
+          "vpn-user".persist = true;
+          "vpn-pass".persist = true;
+          "vpn-prov".persist = true;
+          "vpn-client".persist = true;
+        };
+        templates."qbittorrentvpn.env" = {
+          content = ''
+            VPN_USER=${vars.files."vpn-user".placeholder}
+            VPN_PASS=${vars.files."vpn-pass".placeholder}
+            VPN_PROV=${vars.files."vpn-prov".placeholder}
+            VPN_CLIENT=${vars.files."vpn-client".placeholder}
+          '';
+        };
+      };
+
       virtualisation.oci-containers.containers.qbittorrentvpn = {
         volumes = [
           "/var/lib/qbittorrentvpn/data:/data"
@@ -32,14 +51,9 @@
           PGID = "568";
         };
         environmentFiles = [
-          config.sops.templates."qbittorrentvpn.env".path
+          vars.templates."qbittorrentvpn.env".path
         ];
 
-        # capabilities = {
-        #   NET_ADMIN = true;
-        #   NET_RAW = true;
-        #   SYS_MODULE = true;
-        # };
         devices = [
           "/dev/net/tun"
         ];
@@ -80,24 +94,5 @@
       };
 
       my.certificates.certs."${domain}" = { };
-
-      sops = {
-        secrets = {
-          "services/qbittorrentvpn/vpnUser" = { };
-          "services/qbittorrentvpn/vpnPass" = { };
-          "services/qbittorrentvpn/vpnProv" = { };
-          "services/qbittorrentvpn/vpnClient" = { };
-        };
-
-        templates."qbittorrentvpn.env" = {
-          content = ''
-            VPN_USER=${config.sops.placeholder."services/qbittorrentvpn/vpnUser"}
-            VPN_PASS=${config.sops.placeholder."services/qbittorrentvpn/vpnPass"}
-            VPN_PROV=${config.sops.placeholder."services/qbittorrentvpn/vpnProv"}
-            VPN_CLIENT=${config.sops.placeholder."services/qbittorrentvpn/vpnClient"}
-          '';
-          restartUnits = [ "podman-qbittorrentvpn.service" ];
-        };
-      };
     };
 }
