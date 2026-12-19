@@ -119,12 +119,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Port exposer for games
-    playit-nixos-module = {
-      url = "github:pedorich-n/playit-nixos-module";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Grab unstable git version of nom
     nix-output-monitor = {
       url = "github:maralorn/nix-output-monitor";
