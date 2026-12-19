@@ -70,6 +70,17 @@
         };
       };
 
+      # Give qbit-manage access to the torrents folder
+      systemd.tmpfiles.rules = [
+        "a+ / - - - - u:qbit-manage:--x"
+        "a+ /mnt - - - - u:qbit-manage:--x"
+        "a+ /mnt/neodata - - - - u:qbit-manage:--x"
+        "a+ /mnt/neodata/default - - - - u:qbit-manage:--x"
+        "a+ /mnt/neodata/default/Vault - - - - u:qbit-manage:--x"
+        "a+ /mnt/neodata/default/Vault/Torrents - - - - u:qbit-manage:--x"
+        "a+ /mnt/neodata/default/Vault/Torrents/.data - - - - u:qbit-manage:rwX,d:u:qbit-manage:rwx"
+      ];
+
       my.certificates.certs."${domain}" = { };
     };
 }
