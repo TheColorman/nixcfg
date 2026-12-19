@@ -36,7 +36,7 @@
       };
 
       systemd.tmpfiles.rules = [
-        "A+ /mnt/neodata/default/Vault/Torrents/.data - - - - u:${unpackerrUser}:rwX,d:${unpackerrUser}:rwx"
+        "a+ /mnt/neodata/default/Vault/Torrents/.data - - - - u:${unpackerrUser}:rwX,d:u:${unpackerrUser}:rwx"
       ];
 
       sops.secrets = {
