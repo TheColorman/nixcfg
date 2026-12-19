@@ -4,6 +4,9 @@
     { config, ... }:
     let
       qbitSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.qbit_manage;
+      domain = "manage.torrent.color";
+      crtCfg = config.my.certificates.certs."${domain}";
+      cfg = config.services.qbit-manage;
     in
     {
       services = {
@@ -31,6 +34,18 @@
             nohardlinks = qbitSecrets.nohardlinks;
           };
           environmentFile = config.sops.templates."qbit_manage.env".path;
+          webServer = {
+            enable = true;
+            host = "127.0.0.1";
+          };
+        };
+
+        nginx.virtualHosts."${domain}" = {
+          locations."/".proxyPass = "http://${cfg.webServer.host}:${toString cfg.webServer.port}";
+          forceSSL = true;
+
+          sslCertificateKey = crtCfg.key.path;
+          sslCertificate = crtCfg.crt.path;
         };
       };
 
@@ -39,10 +54,13 @@
           "services/qbittorrentvpn/webuiUser" = { };
           "services/qbittorrentvpn/webuiPass" = { };
         };
+
         templates."qbit_manage.env".content = ''
           QBT_USER=${config.sops.placeholder."services/qbittorrentvpn/webuiUser"}
           QBT_PASS=${config.sops.placeholder."services/qbittorrentvpn/webuiPass"}
         '';
       };
+
+      my.certificates.certs."${domain}" = { };
     };
 }
