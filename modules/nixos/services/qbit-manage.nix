@@ -7,8 +7,27 @@
       domain = "manage.torrent.color";
       crtCfg = config.my.certificates.certs."${domain}";
       cfg = config.services.qbit-manage;
+      vars = config.clan.core.vars.generators."qbit-manage";
     in
     {
+      clan.core.vars.generators."qbit-manage" = {
+        prompts = {
+          "web-user".persist = true;
+          "web-pass".persist = true;
+          "qbt-user".persist = true;
+          "qbt-pass".persist = true;
+        };
+        templates."qbit-manage.env" = {
+          content = ''
+            QBT_WEB_USERNAME=${vars.files."web-user".placeholder}
+            QBT_WEB_PASSWORD=${vars.files."web-pass".placeholder}
+            QBT_WEB_PASSWORD_RESET=true
+            QBT_USER=${vars.files."qbt-user".placeholder}
+            QBT_PASS=${vars.files."qbt-pass".placeholder}
+          '';
+        };
+      };
+
       services = {
         qbit-manage = {
           enable = true;
@@ -33,7 +52,7 @@
             tracker = qbitSecrets.trackers;
             nohardlinks = qbitSecrets.nohardlinks;
           };
-          environmentFile = config.sops.templates."qbit_manage.env".path;
+          environmentFile = vars.templates."qbit-manage.env".path;
           webServer = {
             enable = true;
             host = "127.0.0.1";
@@ -47,18 +66,6 @@
           sslCertificateKey = crtCfg.key.path;
           sslCertificate = crtCfg.crt.path;
         };
-      };
-
-      sops = {
-        secrets = {
-          "services/qbittorrentvpn/webuiUser" = { };
-          "services/qbittorrentvpn/webuiPass" = { };
-        };
-
-        templates."qbit_manage.env".content = ''
-          QBT_USER=${config.sops.placeholder."services/qbittorrentvpn/webuiUser"}
-          QBT_PASS=${config.sops.placeholder."services/qbittorrentvpn/webuiPass"}
-        '';
       };
 
       my.certificates.certs."${domain}" = { };
