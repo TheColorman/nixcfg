@@ -32,6 +32,8 @@
         qbit-manage = {
           enable = true;
           commands = {
+            schedule = 24 * 60;
+
             recheck = true;
             tagUpdate = true;
             tagTrackerError = true;
