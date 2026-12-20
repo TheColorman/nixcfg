@@ -67,6 +67,7 @@
 
       hardware = {
         enableRedistributableFirmware = true;
+        deviceTree.filter = "bcm2711-rpi-4-b.dtb";
         raspberry-pi."4".xhci.enable = true;
       };
 
