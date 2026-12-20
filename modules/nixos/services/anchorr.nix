@@ -1,12 +1,15 @@
-{ inputs, ... }: {
+{ inputs, self, ... }: {
   flake.nixosModules.services-anchorr =
     { config, ... }:
     let
       evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.anchorr;
+
+      seerrVars = config.clan.core.vars.generators."seerr";
     in
     {
       imports = [
         inputs.anchorr.nixosModules.default
+        self.nixosModules.services-seerr-credentials
       ];
 
       services.anchorr."main" = {
@@ -40,7 +43,6 @@
           "services/anchorr/botToken" = { };
           "services/anchorr/botId" = { };
           "services/anchorr/guildId" = { };
-          "services/jellyseerr/apiKey" = { };
           "services/anchorr/tmdbApiKey" = { };
           "services/anchorr/omdbApiKey" = { };
           "services/anchorr/jellyfinApiKey" = { };
@@ -55,7 +57,7 @@
           DISCORD_TOKEN = config.sops.placeholder."services/anchorr/botToken";
           BOT_ID = config.sops.placeholder."services/anchorr/botId";
           GUILD_ID = config.sops.placeholder."services/anchorr/guildId";
-          JELLYSEERR_API_KEY = config.sops.placeholder."services/jellyseerr/apiKey";
+          JELLYSEERR_API_KEY = seerrVars.files."api-key".placeholder;
           TMDB_API_KEY = config.sops.placeholder."services/anchorr/tmdbApiKey";
           OMDB_API_KEY = config.sops.placeholder."services/anchorr/omdbApiKey";
           JELLYFIN_API_KEY = config.sops.placeholder."services/anchorr/jellyfinApiKey";

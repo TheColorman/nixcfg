@@ -25,9 +25,12 @@
           sslCertificate = crtCfg.crt.path;
         };
       };
+
       my = {
         certificates.certs."${domain}" = { };
         cloudflared.tunnels.jellyseerr.tokenFile = vars.files."cf_tunnel_token".path;
       };
+
+      systemd.services."seerr".serviceConfig.EnvironmentFile = [ vars.templates."seerr.env".path ];
     };
 }
