@@ -1,4 +1,4 @@
-{
+{ self, ... }: {
   flake.nixosModules.services-seerr =
     { config, ... }:
     let
@@ -6,8 +6,11 @@
 
       cfg = config.services.seerr;
       crtCfg = config.my.certificates.certs."${domain}";
+      vars = config.clan.core.vars.generators."seerr";
     in
     {
+      imports = [ self.nixosModules.services-seerr-credentials ];
+
       services = {
         seerr = {
           enable = true;
@@ -24,10 +27,7 @@
       };
       my = {
         certificates.certs."${domain}" = { };
-        cloudflared.tunnels.jellyseerr.tokenFile =
-          config.sops.secrets."services/jellyseerr/tunnel_token".path;
+        cloudflared.tunnels.jellyseerr.tokenFile = vars.files."cf_tunnel_token".path;
       };
-
-      sops.secrets."services/jellyseerr/tunnel_token" = { };
     };
 }
