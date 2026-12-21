@@ -13,7 +13,6 @@
       ];
 
       boot = {
-        initrd.availableKernelModules = [ "xhci_pci" ];
         initrd.kernelModules = [ ];
         kernelModules = [ ];
         extraModulePackages = [ ];
