@@ -5,11 +5,13 @@
       evalSecrets = (import "${inputs.nix-secrets}/evaluation-secrets.nix").services.anchorr;
 
       seerrVars = config.clan.core.vars.generators."seerr";
+      jellyfinVars = config.clan.core.vars.generators."jellyfin";
     in
     {
       imports = [
         inputs.anchorr.nixosModules.default
         self.nixosModules.services-seerr-credentials
+        self.nixosModules.services-jellyfin-credentials
       ];
 
       services.anchorr."main" = {
@@ -61,7 +63,7 @@
           TMDB_API_KEY = config.sops.placeholder."services/anchorr/tmdbApiKey";
           OMDB_API_KEY = config.sops.placeholder."services/anchorr/omdbApiKey";
           JELLYFIN_API_KEY = config.sops.placeholder."services/anchorr/jellyfinApiKey";
-          JELLYFIN_SERVER_ID = config.sops.placeholder."services/jellyfin/serverId";
+          JELLYFIN_SERVER_ID = jellyfinVars.files."serverId".placeholder;
           JELLYFIN_CHANNEL_ID = config.sops.placeholder."services/anchorr/jellyfinChannelId";
           JWT_SECRET = config.sops.placeholder."services/anchorr/jwtSecret";
           USERS = [

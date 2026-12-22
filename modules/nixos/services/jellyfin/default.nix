@@ -1,18 +1,31 @@
-{ inputs, ... }: {
+{ inputs, self, ... }: {
   flake.nixosModules.services-jellyfin =
     {
       config,
+      pkgs,
+      lib,
       ...
     }:
     let
       domain = "jellyfin.color";
 
       crtCfg = config.my.certificates.certs."${domain}";
+
+      vars = config.clan.core.vars.generators."jellyfin";
+      serverIdFile = pkgs.writeText "jellyfin-device-id" vars.files."server-id".value;
     in
     {
-      imports = [ inputs.ffmpeg-over-ip.nixosModules.ffmpeg-over-ip ];
+      imports = [
+        inputs.ffmpeg-over-ip.nixosModules.ffmpeg-over-ip
+        self.nixosModules.services-jellyfin-credentials
+      ];
 
       nixpkgs.overlays = [ inputs.ffmpeg-over-ip.overlays.default ];
+
+      # Set the server ID declaratively - used by other programs
+      systemd.services.jellyfin.serviceConfig.BindReadOnlyPaths = [
+        "${serverIdFile}:${config.services.jellyfin.dataDir}/data/device.txt"
+      ];
 
       services = {
         # https://jellyfin.org/docs/general/post-install/networking/
