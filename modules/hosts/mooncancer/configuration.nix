@@ -29,6 +29,7 @@
         services-docker
         services-gpg
         services-sops
+        services-tailscale
         services-vscode-server
         system-locale-danish
         utils-emulation
