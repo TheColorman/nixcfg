@@ -9,7 +9,10 @@
       inherit (config.my) username;
     in
     {
-      environment.systemPackages = [ pkgs.git ];
+      environment.systemPackages = with pkgs; [
+        git
+        git-credential-manager
+      ];
 
       home-manager.users."${username}".programs = {
         git = {
@@ -31,6 +34,10 @@
             column.ui = "auto";
             commit.verbose = true;
             core.excludesfile = "~/.gitignore";
+            credential = {
+              helper = "manager";
+              credentialStore = "secretservice";
+            };
             diff = {
               algorithm = "histogram";
               colorMoved = "plain";
