@@ -1,8 +1,9 @@
-{ lib, inputs, ... }: {
+{ lib, ... }:
+{
   # This module has been adapted from:
   # https://github.com/anotherhadi/nixy/blob/d71c9d8169616d5675fad1f55a55acd1ef917948/home/system/caelestia-shell/scheme.nix
   flake.nixosModules.utils-stylix-caelestia =
-    # This Nix module customizes the color scheme of the Caelestia CLI application using the Stylix base16 color palette.
+    # Provide a custom Caelestia scheme using the Stylix base16 color palette.
     {
       pkgs,
       config,
@@ -14,11 +15,12 @@
       colors = config.lib.stylix.colors;
 
       customSchemeFile = pkgs.writeText "custom-dark.txt" ''
-        primary_paletteKeyColor ${colors.base0D}
-        secondary_paletteKeyColor ${colors.base04}
-        tertiary_paletteKeyColor ${colors.base08}
-        neutral_paletteKeyColor ${colors.base03}
-        neutral_variant_paletteKeyColor ${colors.base03}
+        primaryPaletteKeyColour ${colors.base0D}
+        secondaryPaletteKeyColour ${colors.base04}
+        tertiaryPaletteKeyColour ${colors.base08}
+        neutralPaletteKeyColour ${colors.base03}
+        neutralVariantPaletteKeyColour ${colors.base03}
+        errorPaletteKeyColour ${colors.base08}
         background ${colors.base00}
         onBackground ${colors.base05}
         surface ${colors.base00}
@@ -125,23 +127,11 @@
         successContainer ${colors.base0B}
         onSuccessContainer ${colors.base05}
       '';
-
-      colorsHash = builtins.hashString "sha256" (builtins.toJSON colors);
-
-      customCli =
-        inputs.caelestia-cli.packages.${pkgs.stdenv.hostPlatform.system}.default.overrideAttrs
-          (oldAttrs: {
-            name = "${oldAttrs.name or "caelestia-cli"}-themed-${colorsHash}";
-            postUnpack = ''
-              mkdir -p $sourceRoot/src/caelestia/data/schemes/custom/main
-              cp ${customSchemeFile} $sourceRoot/src/caelestia/data/schemes/custom/main/dark.txt
-              echo "Custom scheme added to source"
-            '';
-          });
     in
     {
-      home-manager.users."${username}".programs = lib.mkIf config.my.markers.caelestia.enable {
-        caelestia.cli.package = customCli;
+      home-manager.users."${username}" = lib.mkIf config.my.markers.caelestia.enable {
+        # caelestia-lib discovers user schemes here; no CLI source override is needed.
+        xdg.configFile."caelestia/schemes/custom/main/dark.txt".source = customSchemeFile;
       };
     };
 }

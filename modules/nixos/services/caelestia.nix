@@ -18,8 +18,7 @@
         my = {
           markers.caelestia.enable = true;
           autostart = [
-            "caelestia resizer -d"
-            "caelestia shell -d"
+            "caelestia shell start -d"
           ];
         };
 
@@ -132,28 +131,28 @@
               [
                 # Launcher
                 # FIXME: Can't get the `caelestia:launcher` dispatch to work
-                (mkBindCmd "ALT + SPACE" "caelestia shell drawers toggle launcher")
+                (mkBindCmd "ALT + SPACE" "caelestia shell ipc drawers toggle launcher")
 
                 # Misc
                 (mkBind "SUPER + L" ''hl.dsp.global("caelestia:lock")'')
-                (mkBindCmd "SUPER + N" "caelestia shell drawers toggle sidebar")
+                (mkBindCmd "SUPER + N" "caelestia shell ipc drawers toggle sidebar")
 
                 # Utilities
-                #   Capture region (freeze)
-                (mkBind "SUPER + SHIFT + S" ''hl.dsp.global("caelestia:screenshotFreeze")'')
-                #   Capture region
-                (mkBind "SUPER + SHIFT + ALT + S" ''hl.dsp.global("caelestia:screenshot")'')
+                #   Capture region > clipboard
+                (mkBindCmd "SUPER + SHIFT + S" "caelestia screenshot region -c")
+                #   Capture and annotate region > clipboard
+                (mkBindCmd "SUPER + SHIFT + ALT + S" "caelestia screenshot region -e -c")
                 #   Record screen with sound
-                (mkBindCmd "SUPER + ALT + R" "caelestia record -s")
+                (mkBindCmd "SUPER + ALT + R" "caelestia record toggle screen -s")
                 #   Record screen
-                (mkBindCmd "CTRL + ALT + R" "caelestia record")
+                (mkBindCmd "CTRL + ALT + R" "caelestia record toggle screen")
                 #   Record region
-                (mkBindCmd "SUPER + SHIFT + ALT + R" "caelestia record -r")
+                (mkBindCmd "SUPER + SHIFT + ALT + R" "caelestia record toggle region")
 
                 # Clipboard and emoji picker
-                (mkBindCmd "SUPER + V" "pkill fuzzel || caelestia clipboard")
-                (mkBindCmd "SUPER + ALT + V" "pkill fuzzel || caelestia clipboard -d")
-                (mkBindCmd "SUPER + Period" "pkill fuzzel || caelestia emoji -p")
+                (mkBindCmd "SUPER + V" "pkill fuzzel || caelestia clipboard pick")
+                (mkBindCmd "SUPER + ALT + V" "pkill fuzzel || caelestia clipboard delete")
+                (mkBindCmd "SUPER + Period" "pkill fuzzel || caelestia emoji pick")
                 #   Alternate paste
                 (mkBindCmdR "CTRL + SHIFT + ALT + V"
                   ''sleep 0.5s && ydotool type -d 1 "$(cliphist list | head -1 | cliphist decode)"''
@@ -178,7 +177,7 @@
 
                 # Utilities
                 #   Full screen capture > clipboard
-                (mkBindCmdR "Print" "caelestia screenshot" { locked = true; })
+                (mkBindCmdR "Print" "caelestia screenshot screen -c" { locked = true; })
               ];
           };
 
