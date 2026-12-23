@@ -6,17 +6,12 @@
       ...
     }:
     let
-      user = config.my.username;
+      inherit (config.my) username;
     in
     {
-      # Multiple modules rely on apps-gpg, so it is instead imported in host
-      # configuration.nix.
-      # See: https://github.com/NixOS/nixpkgs/issues/340361
-      # imports = [ outputs.modules.apps-gpg ];
-
       environment.systemPackages = [ pkgs.git ];
 
-      home-manager.users.${user}.programs = {
+      home-manager.users."${username}".programs = {
         git = {
           enable = true;
           settings = {
@@ -32,43 +27,44 @@
               lg = "lg1";
               aa = "!git add -A && git status";
             };
-            user.email = "foss@colorman.me";
-            user.name = "Colorman";
-
+            branch.sort = "-committerdate";
+            column.ui = "auto";
+            commit.verbose = true;
+            core.excludesfile = "~/.gitignore";
             diff = {
               algorithm = "histogram";
               colorMoved = "plain";
               mnemonicPrefix = true;
               renames = true;
             };
-            commit.verbose = true;
-            pull.rebase = true;
-            push = {
-              default = "simple";
-              autoSetupRemote = true;
-              followTags = true;
-            };
-            merge.conflictstyle = "zdiff3";
-            column.ui = "auto";
-            branch.sort = "-committerdate";
-            tag.sort = "version:refname";
-            init.defaultBranch = "main";
             fetch = {
               prune = true;
               pruneTags = true;
               all = true;
             };
             help.autocorrect = "prompt";
-            rerere = {
-              enabled = true;
-              autoupdate = true;
+            init.defaultBranch = "main";
+            merge.conflictstyle = "zdiff3";
+            pull.rebase = true;
+            push = {
+              default = "simple";
+              autoSetupRemote = true;
+              followTags = true;
             };
-            core.excludesfile = "~/.gitignore";
             rebase = {
               autoSquash = true;
               autoStash = true;
               updateRefs = true;
               fsmonitor = true;
+            };
+            rerere = {
+              enabled = true;
+              autoupdate = true;
+            };
+            tag.sort = "version:refname";
+            user = {
+              email = "foss@colorman.me";
+              name = "Colorman";
             };
           };
           signing.format = "openpgp";
