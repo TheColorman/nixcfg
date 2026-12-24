@@ -22,15 +22,26 @@
             "mcp-slack-client-id".persist = true;
             "mcp-slack-client-secret".persist = true;
             "mcp-kagi-token".persist = true;
+            "mcp-gitlab-token" = {
+              persist = true;
+              type = "hidden";
+            };
           };
           files = {
             "gitlab-url".owner = username;
             "mcp-slack-client-id".owner = username;
             "mcp-slack-client-secret".owner = username;
             "mcp-kagi-token".owner = username;
+            "mcp-gitlab-token".owner = username;
             "web-password".owner = username;
           };
           templates = {
+            "mcp-gitlab-auth" = {
+              owner = username;
+              content = ''
+                Bearer ${vars.files.mcp-gitlab-token.placeholder}
+              '';
+            };
             "mcp-kagi-auth" = {
               owner = username;
               content = ''
@@ -55,6 +66,10 @@
                 "GitLab" = {
                   type = "remote";
                   url = "{file:${vars.files.gitlab-url.path}}";
+                  oauth = false;
+                  headers = {
+                    "Authorization" = "{file:${vars.templates."mcp-gitlab-auth".path}}";
+                  };
                 };
 
                 "Slack" = {
