@@ -31,7 +31,6 @@
         apps-zen-browser
         profiles-gaming
         profiles-hacking
-        profiles-office
         services-caelestia
         services-docker
         services-gpg

@@ -37,7 +37,6 @@
         profiles-gaming
         profiles-hacking
         profiles-language-servers
-        profiles-office
         services-caelestia
         services-docker
         services-gnome-keyring
