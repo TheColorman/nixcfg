@@ -34,11 +34,6 @@
 - Use scoped commit messages in the form `<scope>: <message>`, following https://scopedcommits.com/.
 - Scopes should identify the affected path or product area, such as `services/api/workspaces: add permissions and contracts`.
 
-# Git forge Communication
-
-- Prepend agent-authored git forge pull/merge-request review comments and discussion replies (including inline comments and review summaries) with the exact prefix `Opencode: ` so I can distinguish them from my own comments.
-- Apply this prefix only to review comments and replies, not to pull/merge-request titles, descriptions, or other non-review content.
-
 # Tooling
 
 - If a command is not installed on the system, use Nix to run it from nixpkgs instead of stopping. Example: `nix shell nixpkgs#ruby -c ruby --version`.
