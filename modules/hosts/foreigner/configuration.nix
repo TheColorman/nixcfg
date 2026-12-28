@@ -25,11 +25,14 @@
         apps-neovim
         apps-nix
         apps-opencode
+        profiles-language-servers
         services-docker
         services-gpg
         services-sops
+        services-tailscale
         services-vscode-server
         system-locale-danish
+        utils-emulation
         utils-shell-fish
         utils-tmux
       ];
@@ -42,6 +45,7 @@
       wsl = {
         enable = true;
         defaultUser = cfg.username;
+        interop.register = true;
       };
 
       services = {
@@ -81,6 +85,8 @@
           nixfmt
           ripgrep
           wl-clipboard
+
+          inputs.herdr.packages.${pkgs.stdenv.hostPlatform.system}.default
         ];
       };
 

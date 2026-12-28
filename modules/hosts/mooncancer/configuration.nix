@@ -47,6 +47,7 @@
         defaultUser = cfg.username;
         interop.register = true;
       };
+
       services = {
         # envfs is broken in wsl - makes system unbootable
         envfs.enable = lib.mkForce false;
