@@ -14,6 +14,7 @@
     };
     inventory.machines.mooncancer.tags = [
       "client-ext"
+      "server-ext"
       "wsl"
     ];
   };
