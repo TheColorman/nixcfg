@@ -94,6 +94,9 @@
               };
               plugins = [ "@wakatime/opencode-wakatime" ];
             };
+            agents = {
+              "manager" = ./agents/manager.md;
+            };
             commands = {
               "rebase" = ./commands/rebase.md;
               "reviewed" = ./commands/reviewed.md;
