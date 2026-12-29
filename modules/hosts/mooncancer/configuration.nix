@@ -105,6 +105,8 @@
         ];
       };
 
+      networking.interfaces.tailscale0.mtu = 1000;
+
       boot.kernel.sysctl."fs.inotify.max_user_watches" = 524288;
 
       security.pki.certificates = [
