@@ -43,7 +43,7 @@ jobs:
 
       - name: Auto-merge
         if: steps.cpr.outputs.pull-request-number != ''
-        run: gh pr merge --auto --rebase "$PR_NUMBER"
+        run: gh pr merge --rebase "$PR_NUMBER"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ steps.cpr.outputs.pull-request-number }}
