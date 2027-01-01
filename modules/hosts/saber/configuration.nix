@@ -107,6 +107,7 @@
         fwupd.enable = true;
         # Disable shutdown on power button press
         logind.settings.Login.HandlePowerKey = "ignore";
+        kmscon.enable = true;
       };
 
       time.timeZone = "Europe/Copenhagen";
