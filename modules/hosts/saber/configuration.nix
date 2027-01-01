@@ -105,6 +105,8 @@
       services = {
         openssh.enable = true;
         fwupd.enable = true;
+        # Disable shutdown on power button press
+        logind.settings.Login.HandlePowerKey = "ignore";
       };
 
       time.timeZone = "Europe/Copenhagen";
