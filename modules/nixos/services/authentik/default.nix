@@ -27,6 +27,7 @@
               from = "no-reply@${evalSecrets.emailDomain}";
               template_dir = self.packages.${pkgs.stdenv.hostPlatform.system}.authentik_templates;
             };
+            web.base_url = "https://${evalSecrets.domain}";
           };
 
           environmentFile = config.sops.templates."authentik.env".path;
