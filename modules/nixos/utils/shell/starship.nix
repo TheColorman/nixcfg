@@ -97,17 +97,27 @@
             custom.lastfm = mkIf sopsEnabled (
               let
                 lastfm_api_key = config.sops.secrets.lastfm_api_key.path;
-                bkt = getExe pkgs.bkt; # Caching tool
                 xh = getExe pkgs.xh; # HTTP client
                 jq = getExe pkgs.jq; # JSON processor
                 cat = "${pkgs.uutils-coreutils-noprefix}/bin/cat";
                 get_lastfm_state = pkgs.writeShellScript "get_lastfm_state" ''
+                  cache="$XDG_RUNTIME_DIR/lastfm-nowplaying"
+
+                  if [[ -f "$cache" ]] && (( EPOCHSECONDS - $(stat -c %Y "$cache") < 10 )); then
+                    ${cat} "$cache"
+                    exit 0
+                  fi
+
                   LASTFM_API_KEY="$(${cat} ${lastfm_api_key})"
-                  ${bkt} --ttl 10s -- \
-                    ${xh} \
-                      "http://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=TheColorman&api_key=$LASTFM_API_KEY&format=json&limit=1" \
-                        | ${jq} ".recenttracks.track[0]" \
-                        | ${jq} -r 'if .["@attr"].nowplaying == "true" then "\(.artist["#text"]) - \(.name)" else "" end'
+
+                  ${xh} "https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=TheColorman&api_key=$LASTFM_API_KEY&format=json&limit=1" \
+                    | ${jq} -r '
+                        .recenttracks.track[0]
+                        | if .["@attr"].nowplaying == "true"
+                          then "\(.artist["#text"]) - \(.name)"
+                          else ""
+                          end
+                      ' | tee "$cache"
                 '';
               in
               {
